@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SHRI SAWARIYA SETH STUDY POINT | Library &amp; Reading Hall</title>
+
+  <!-- Google Fonts: Outfit & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            display: ['Outfit', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              800: '#1E293B',
+              900: '#0F172A',
+              950: '#070D1A',
+            },
+            gold: {
+              400: '#FBBF24',
+              500: '#F59E0B',
+              600: '#D97706',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Custom Animations & Glassmorphism Styles -->
+  <style>
+    /* Top Scroll Progress Bar */
+    #scrollProgress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, #F59E0B, #FBBF24, #FDE68A);
+      z-index: 100;
+      transition: width 0.1s ease-out;
+      box-shadow: 0 0 12px rgba(245, 158, 11, 0.7);
+    }
+
+    /* Animated Floating Orbs in Hero */
+    @keyframes floatSlow {
+      0%, 100% { transform: translate(0px, 0px) scale(1); }
+      50% { transform: translate(24px, -28px) scale(1.06); }
+    }
+    @keyframes floatReverse {
+      0%, 100% { transform: translate(0px, 0px) scale(1); }
+      50% { transform: translate(-22px, 24px) scale(1.05); }
+    }
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.55); }
+      70% { transform: scale(1); box-shadow: 0 0 0 12px rgba(245, 158, 11, 0); }
+      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
+    }
+
+    .orb-1 { animation: floatSlow 9s ease-in-out infinite; }
+    .orb-2 { animation: floatReverse 11s ease-in-out infinite; }
+    .pulse-gold { animation: pulseRing 2.5s infinite; }
+
+    .shimmer-bg {
+      background: linear-gradient(110deg, rgba(255,255,255,0.03) 25%, rgba(251,191,36,0.08) 50%, rgba(255,255,255,0.03) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 4.5s infinite linear;
+    }
+
+    /* Scroll Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Stagger delays for grid items */
+    .delay-100 { transition-delay: 80ms; }
+    .delay-200 { transition-delay: 160ms; }
+    .delay-300 { transition-delay: 240ms; }
+    .delay-400 { transition-delay: 320ms; }
+
+    /* Interactive Card Lift & Glow */
+    .card-glow {
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease, border-color 0.32s ease;
+    }
+    .card-glow:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 35px -12px rgba(7, 13, 26, 0.14), 0 0 0 1px rgba(245, 158, 11, 0.35);
+    }
+
+    /* Smooth FAQ Accordion */
+    .faq-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.32s ease-out;
+    }
+    .faq-item.open .faq-content {
+      grid-template-rows: 1fr;
+    }
+    .faq-inner {
+      overflow: hidden;
+    }
+    .faq-chevron {
+      transition: transform 0.3s ease;
+    }
+    .faq-item.open .faq-chevron {
+      transform: rotate(180deg);
+    }
+  </style>
+</head>
+<body class="bg-[#F8FAFC] text-slate-800 font-sans antialiased overflow-x-hidden selection:bg-amber-200 selection:text-navy-950">
+
+  <!-- Top Scroll Progress Bar -->
+  <div id="scrollProgress"></div>
+
+  <!-- ===================================================================== -->
+  <!-- 1. STICKY GLASSMORPHIC NAVBAR                                         -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-50 bg-navy-950/90 backdrop-blur-lg border-b border-white/10 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+
+        <!-- Brand Logo & Name -->
+        <a href="#home" class="flex items-center gap-3 group">
+          <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 text-navy-950 flex items-center justify-center shadow-lg shadow-amber-500/20 group-hover:scale-105 transition-transform">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+            </svg>
+          </div>
+          <div>
+            <span class="block font-display font-extrabold text-sm sm:text-base md:text-lg text-white tracking-tight leading-tight">
+              SHRI SAWARIYA SETH STUDY POINT
+            </span>
+            <span class="block text-[11px] sm:text-xs font-semibold text-gold-400 tracking-widest uppercase">
+              Library &amp; Reading Hall
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-300">
+          <a href="#facilities" class="hover:text-gold-400 transition-colors">Facilities</a>
+          <a href="#seat-system" class="hover:text-gold-400 transition-colors">Seat System</a>
+          <a href="#gallery" class="hover:text-gold-400 transition-colors">Gallery</a>
+          <a href="#faq" class="hover:text-gold-400 transition-colors">FAQ</a>
+          <a href="#contact" class="hover:text-gold-400 transition-colors">Contact</a>
+        </nav>
+
+        <!-- Desktop Action Button: Glowing Gold Open Location -->
+        <div class="hidden lg:flex items-center gap-3">
+          <a href="#" target="_blank" rel="noopener noreferrer"
+             class="map-link-btn inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-gold-500 to-gold-400 hover:from-gold-400 hover:to-amber-300 text-navy-950 text-sm font-bold shadow-lg shadow-amber-500/25 hover:scale-[1.02] transition-all">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+            </svg>
+            Open Location
+          </a>
+        </div>
+
+        <!-- Mobile Hamburger Button -->
+        <button id="mobileMenuBtn" type="button" aria-label="Toggle Menu"
+                class="lg:hidden p-2.5 rounded-xl text-slate-200 hover:bg-white/10 transition-colors">
+          <svg id="hamburgerIcon" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-navy-950 border-t border-white/10 px-4 pt-3 pb-5 space-y-1.5">
+      <a href="#facilities" class="mobile-link block px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/10">Facilities</a>
+      <a href="#seat-system" class="mobile-link block px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/10">Seat System</a>
+      <a href="#gallery" class="mobile-link block px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/10">Gallery</a>
+      <a href="#faq" class="mobile-link block px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/10">FAQ</a>
+      <a href="#contact" class="mobile-link block px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/10">Contact</a>
+      <div class="pt-3 border-t border-white/10 flex flex-col sm:flex-row gap-2.5">
+        <a href="#" target="_blank" rel="noopener noreferrer"
+           class="map-link-btn flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-gradient-to-r from-gold-500 to-gold-400 text-navy-950 text-sm font-bold">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+          </svg>
+          Open Location
+        </a>
+        <a href="#inquiry-form" class="mobile-link flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-white/10 text-white text-sm font-semibold">
+          Book Your Seat
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- 2. ANIMATED HERO SECTION                                              -->
+  <!-- ===================================================================== -->
+  <section id="home" class="relative overflow-hidden bg-navy-950 text-white pt-14 pb-20 lg:pt-24 lg:pb-28">
+    <!-- Animated Glowing Orbs & Subtle Grid Background -->
+    <div class="pointer-events-none absolute inset-0 overflow-hidden">
+      <div class="orb-1 absolute -top-24 -left-24 w-96 h-96 rounded-full bg-amber-500/15 blur-3xl"></div>
+      <div class="orb-2 absolute -bottom-24 -right-24 w-[28rem] h-[28rem] rounded-full bg-blue-500/15 blur-3xl"></div>
+      <div class="absolute inset-0 bg-[radial-gradient(rgba(255,255,255,0.06)_1px,transparent_1px)] [background-size:28px_28px] opacity-40"></div>
+    </div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+
+        <!-- Left Hero Text -->
+        <div class="lg:col-span-7 space-y-6 reveal">
+          <!-- Live Status Pill -->
+          <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/5 border border-gold-400/30 backdrop-blur-md text-xs sm:text-sm font-semibold text-gold-400">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+            Full-Day Study Hall &bull; Open Today
+          </div>
+
+          <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl leading-[1.1] tracking-tight">
+            Peaceful Full-Day Space for <span class="text-transparent bg-clip-text bg-gradient-to-r from-gold-400 via-amber-300 to-gold-500">Focused Self-Study</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl">
+            Welcome to <strong class="text-white">SHRI SAWARIYA SETH STUDY POINT</strong> &mdash; a calm, fully air-conditioned reading hall built for deep concentration, daily discipline, and uninterrupted self-study with zero shift hassle.
+          </p>
+
+          <!-- Primary CTAs -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
+            <a href="#inquiry-form"
+               class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl bg-gradient-to-r from-gold-500 to-gold-400 hover:from-gold-400 hover:to-amber-300 text-navy-950 font-bold text-sm sm:text-base shadow-xl shadow-amber-500/20 hover:scale-[1.02] transition-all">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" />
+              </svg>
+              Book Your Seat
+            </a>
+
+            <a href="#" target="_blank" rel="noopener noreferrer"
+               class="map-link-btn inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold text-sm sm:text-base backdrop-blur-md transition-all">
+              <svg class="w-5 h-5 text-gold-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+              </svg>
+              Open Location in Google Maps
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Hero Blank Photo Placeholder Frame -->
+        <div class="lg:col-span-5 reveal delay-200">
+          <div class="relative rounded-3xl p-3 bg-white/5 border border-white/15 backdrop-blur-xl shadow-2xl">
+            <!-- REPLACE THIS DIV WITH YOUR <img> TAG LATER -->
+            <div class="shimmer-bg aspect-[4/3] w-full rounded-2xl border-2 border-dashed border-gold-400/40 flex flex-col items-center justify-center text-center p-6">
+              <div class="w-16 h-16 rounded-2xl bg-white/10 border border-white/15 flex items-center justify-center text-gold-400 mb-4 shadow-inner">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M6.827 6.175A2.31 2.31 0 015.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 00-1.134-.175 2.31 2.31 0 01-1.64-1.055l-.822-1.316a2.192 2.192 0 00-1.736-1.039 48.774 48.774 0 00-5.232 0 2.192 2.192 0 00-1.736 1.039l-.821 1.316z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 12.75a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0z" />
+                </svg>
+              </div>
+              <p class="font-display font-bold text-lg text-white">Add Library Photo Here</p>
+              <p class="text-xs sm:text-sm text-slate-400 mt-1 max-w-xs">
+                Hero Image Placeholder &mdash; Replace with your main reading hall photo later
+              </p>
+            </div>
+
+            <!-- Subtle Bottom Bar -->
+            <div class="mt-3 px-2 py-1 flex items-center justify-between text-xs text-slate-300">
+              <span class="inline-flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-gold-400"></span> Full-Day Open
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-emerald-400"></span> Pin-Drop Silence
+              </span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 3. ANIMATED HIGHLIGHTS / STATS BAR                                    -->
+  <!-- ===================================================================== -->
+  <section class="relative -mt-8 z-20 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+        <div class="reveal bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-lg card-glow">
+          <p class="font-display font-extrabold text-2xl sm:text-3xl text-navy-950">Full-Day</p>
+          <p class="text-xs sm:text-sm font-semibold text-gold-600 mt-0.5">No Shift Hassle</p>
+          <p class="text-xs text-slate-500 mt-1">Study at your own pace all day</p>
+        </div>
+
+        <div class="reveal delay-100 bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-lg card-glow">
+          <p class="font-display font-extrabold text-2xl sm:text-3xl text-navy-950">100% AC</p>
+          <p class="text-xs sm:text-sm font-semibold text-gold-600 mt-0.5">Cool &amp; Fresh Hall</p>
+          <p class="text-xs text-slate-500 mt-1">All-season temperature comfort</p>
+        </div>
+
+        <div class="reveal delay-200 bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-lg card-glow">
+          <p class="font-display font-extrabold text-2xl sm:text-3xl text-navy-950">Pin-Drop</p>
+          <p class="text-xs sm:text-sm font-semibold text-gold-600 mt-0.5">Silent Ambience</p>
+          <p class="text-xs text-slate-500 mt-1">Zero-distraction reading zone</p>
+        </div>
+
+        <div class="reveal delay-300 bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-lg card-glow">
+          <p class="font-display font-extrabold text-2xl sm:text-3xl text-navy-950">24&times;7</p>
+          <p class="text-xs sm:text-sm font-semibold text-gold-600 mt-0.5">CCTV &amp; Backup</p>
+          <p class="text-xs text-slate-500 mt-1">Safe, secure &amp; uninterrupted power</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 4. FACILITIES SECTION (10 ANIMATED CARDS WITH CRISP SVG ICONS)        -->
+  <!-- ===================================================================== -->
+  <section id="facilities" class="py-20 lg:py-28">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-amber-100 text-gold-600 text-xs font-bold uppercase tracking-widest">
+          Premium Amenities
+        </span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-navy-950 mt-3">
+          Everything Built for Deep Focus
+        </h2>
+        <p class="text-slate-600 mt-3 text-sm sm:text-base">
+          Thoughtfully equipped facilities so you stay comfortable, refreshed, and productive throughout the day.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
+        <!-- 1. Fully AC Hall -->
+        <div class="reveal bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm card-glow">
+          <div class="w-12 h-12 rounded-xl bg-navy-950 text-gold-400 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18m0-18l-2.5 2.5M12 3l2.5 2.5M12 21l-2.5-2.5M12 21l2.5-2.5M3 12h18M3 12l2.5-2.5M3 12l2.5 2.5M21 12l-2.5-2.5M21 12l-2.5 2.5" />
+            </svg>
+          </div>
+          <h3 class="font-display font-bold text-navy-950 text-base">Fully AC Hall</h3>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">Cool, well-ventilated air-conditioned hall for comfortable long hours.</p>
+        </div>
+
+        <!-- 2. Pin-Drop Silence -->
+        <div class="reveal delay-100 bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm card-glow">
+          <div class="w-12 h-12 rounded-xl bg-navy-950 text-gold-400 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 9.75L19.5 12m0 0l2.25 2.25M19.5 12l2.25-2.25M19.5 12l-2.25 2.25m-10.5-6l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z" />
+            </svg>
+          </div>
+          <h3 class="font-display font-bold text-navy-950 text-base">Pin-Drop Silence</h3>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">Strictly disciplined quiet environment for uninterrupted reading.</p>
+        </div>
+
+        <!-- 3. Chilled RO Water Cooler -->
+        <div class="reveal delay-200 bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm card-glow">
+          <div class="w-12 h-12 rounded-xl bg-navy-950 text-gold-400 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 2.69l5.66 5.66a8 8 0 11-11.31 0z" />
+            </svg>
+          </div>
+          <h3 class="font-display font-bold text-navy-950 text-base">Chilled RO Water</h3>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">Pure, hygienic, chilled RO drinking water cooler available all day.</p>
+        </div>
+
+        <!-- 4. High-Speed Free Wi-Fi -->
+        <div class="reveal delay-300 bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm card-glow">
+          <div class="w-12 h-12 rounded-xl bg-navy-950 text-gold-400 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8.288 15.038a5.25 5.25 0 017.424 0M5.106 11.856c3.807-3.808 9.98-3.808 13.788 0M1.924 8.674c5.565-5.565 14.587-5.565 20.152 0M12.53 18.22l-.53.53-.53-.53a.75.75 0 011.06 0z" />
+            </svg>
+          </div>
+          <h3 class="font-display font-bold text-navy-950 text-base">High-Speed Wi-Fi</h3>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">Fast, reliable fiber Wi-Fi for seamless online classes and research.</p>
+        </div>
+
+        <!-- 5. Individual Desk Lamp & Power Socket -->
+        <div class="reveal delay-400 bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm card-glow">
+          <div class="w-12 h-12 rounded-xl bg-navy-950 text-gold-400 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" />
+            </svg>
+          </div>
+          <h3 class="font-display font-bold text-navy-950 text-base">Desk Lamp &amp; Socket</h3>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">Personal charging point and glare-free LED lighting at every desk.</p>
+        </div>
+
+        <!-- 6. Ergonomic Chairs & Spacious Desks -->
+        <div class="reveal bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm card-glow">
+          <div class="w-12 h-12 rounded-xl bg-navy-950 text-gold-400 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M6 6v12m12-12v12M4 12h16M8 18h8" />
+            </svg>
+          </div>
+          <h3 class="font-display font-bold text-navy-950 text-base">Ergonomic Seating</h3>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">Comfortable cushioned chairs and spacious individual study desks.</p>
+        </div>
+
+        <!-- 7. 24/7 CCTV & Full Power Backup -->
+        <div class="reveal delay-100 bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm card-glow">
+          <div class="w-12 h-12 rounded-xl bg-navy-950 text-gold-400 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+            </svg>
+          </div>
+          <h3 class="font-display font-bold text-navy-950 text-base">CCTV &amp; Power Backup</h3>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">24&times;7 security monitoring with full inverter power backup.</p>
+        </div>
+
+        <!-- 8. Personal Locker Facility (Standard Facility - NO buy/paid wording) -->
+        <div class="reveal delay-200 bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm card-glow">
+          <div class="w-12 h-12 rounded-xl bg-navy-950 text-gold-400 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
+            </svg>
+          </div>
+          <h3 class="font-display font-bold text-navy-950 text-base">Personal Lockers</h3>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">Dedicated personal locker facility to keep your books and notes safe.</p>
+        </div>
+
+        <!-- 9. Clean & Hygienic Washrooms -->
+        <div class="reveal delay-300 bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm card-glow">
+          <div class="w-12 h-12 rounded-xl bg-navy-950 text-gold-400 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z" />
+            </svg>
+          </div>
+          <h3 class="font-display font-bold text-navy-950 text-base">Clean Washrooms</h3>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">Regularly sanitized, clean, and well-maintained hygienic washrooms.</p>
+        </div>
+
+        <!-- 10. Safe Two-Wheeler Parking -->
+        <div class="reveal delay-400 bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm card-glow">
+          <div class="w-12 h-12 rounded-xl bg-navy-950 text-gold-400 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 00-10.026 0 1.106 1.106 0 00-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12" />
+            </svg>
+          </div>
+          <h3 class="font-display font-bold text-navy-950 text-base">Safe Parking</h3>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">Convenient and safe two-wheeler parking right outside the hall.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 5. FULL-DAY ACCESS & SEAT SYSTEM SECTION (NO SHIFTS)                  -->
+  <!-- ===================================================================== -->
+  <section id="seat-system" class="py-20 lg:py-28 bg-navy-950 text-white relative overflow-hidden">
+    <div class="pointer-events-none absolute top-0 right-0 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+        <span class="inline-block px-4 py-1 rounded-full bg-gold-500/15 border border-gold-400/30 text-gold-400 text-xs font-bold uppercase tracking-widest">
+          No Shift Hassle
+        </span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl mt-3">
+          Full-Day Study Access &mdash; Simple Seat System
+        </h2>
+        <p class="text-slate-300 mt-3 text-sm sm:text-base">
+          We operate strictly on a <strong class="text-white">Full-Day</strong> basis so you never have to pack up mid-study. Choose between a dedicated Fixed Seat or a budget-friendly Flexible Seat.
+        </p>
+      </div>
+
+      <!-- 2-Card Seat Comparison -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-5xl mx-auto">
+
+        <!-- Card 1: Reserved (Fixed) Seat -->
+        <div class="reveal relative rounded-3xl p-8 bg-gradient-to-b from-navy-900 to-navy-950 border-2 border-gold-500 shadow-2xl shadow-amber-500/10 flex flex-col justify-between card-glow">
+          <div class="absolute -top-3.5 left-8 px-4 py-1 rounded-full bg-gradient-to-r from-gold-500 to-gold-400 text-navy-950 text-xs font-extrabold uppercase tracking-wider shadow">
+            Dedicated Personal Spot
+          </div>
+          <div>
+            <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-white mt-2">
+              Reserved (Fixed) Seat
+            </h3>
+            <p class="text-slate-300 text-sm mt-2 leading-relaxed">
+              Full-day access with your own dedicated personal seat. Your spot stays exclusively yours whenever you arrive.
+            </p>
+            <div class="mt-6 pb-6 border-b border-white/10 flex items-baseline gap-2">
+              <span id="fixedSeatFee" class="font-display font-extrabold text-4xl text-gold-400">&#8377; ___</span>
+              <span class="text-sm text-slate-400">/ Month</span>
+            </div>
+            <ul class="mt-6 space-y-3.5 text-sm text-slate-200">
+              <li class="flex items-start gap-3">
+                <span class="text-gold-400 mt-0.5">&#10004;</span>
+                <span><strong>Full-Day Access</strong> &mdash; No shift limits</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="text-gold-400 mt-0.5">&#10004;</span>
+                <span><strong>100% Fixed Seat</strong> &mdash; Never need to shift or adjust</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="text-gold-400 mt-0.5">&#10004;</span>
+                <span>All standard amenities: AC, Wi-Fi, RO Water, Desk Lamp &amp; Lockers</span>
+              </li>
+            </ul>
+          </div>
+          <a href="#inquiry-form" onclick="preselectSeat('Reserved Fixed Seat')"
+             class="mt-8 block w-full text-center py-3.5 rounded-xl bg-gradient-to-r from-gold-500 to-gold-400 hover:from-gold-400 hover:to-amber-300 text-navy-950 font-bold text-sm sm:text-base shadow-lg transition-all">
+            Choose Reserved Fixed Seat
+          </a>
+        </div>
+
+        <!-- Card 2: Flexible (Adjusting) Seat -->
+        <div class="reveal delay-200 relative rounded-3xl p-8 bg-white/5 border border-white/15 backdrop-blur-md flex flex-col justify-between card-glow">
+          <div class="inline-flex self-start px-3.5 py-1 rounded-full bg-white/10 text-gold-400 text-xs font-bold uppercase tracking-wider">
+            Smart &amp; Flexible Option
+          </div>
+          <div>
+            <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-white mt-4">
+              Flexible (Adjusting) Seat
+            </h3>
+            <p class="text-slate-300 text-sm mt-2 leading-relaxed">
+              Full-day access where you can study on any vacant seat &mdash; including seats whose holder is absent or has pending fees. If the original reserved holder arrives, you simply shift to another available seat.
+            </p>
+            <div class="mt-6 pb-6 border-b border-white/10 flex items-baseline gap-2">
+              <span id="flexibleSeatFee" class="font-display font-extrabold text-4xl text-white">&#8377; ___</span>
+              <span class="text-sm text-slate-400">/ Month</span>
+            </div>
+            <ul class="mt-6 space-y-3.5 text-sm text-slate-200">
+              <li class="flex items-start gap-3">
+                <span class="text-gold-400 mt-0.5">&#10004;</span>
+                <span><strong>Full-Day Access</strong> &mdash; Study freely all day</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="text-gold-400 mt-0.5">&#10004;</span>
+                <span><strong>Use Any Vacant Seat</strong> &mdash; Absent or pending-fee seats included</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="text-gold-400 mt-0.5">&#10004;</span>
+                <span><strong>Easy Adjustment</strong> &mdash; Shift smoothly if the reserved holder comes</span>
+              </li>
+            </ul>
+          </div>
+          <a href="#inquiry-form" onclick="preselectSeat('Flexible Adjusting Seat')"
+             class="mt-8 block w-full text-center py-3.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold text-sm sm:text-base transition-all">
+            Choose Flexible Adjusting Seat
+          </a>
+        </div>
+      </div>
+
+      <!-- 3-Step Visual Explainer: How Seat Adjustment Works -->
+      <div class="mt-14 max-w-5xl mx-auto rounded-3xl bg-white/5 border border-gold-400/25 p-6 sm:p-8 reveal">
+        <div class="text-center mb-7">
+          <h3 class="font-display font-bold text-xl sm:text-2xl text-gold-400">
+            How the Flexible Seat Adjustment Works
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-300 mt-1">
+            Transparent, fair, and super easy to follow for every student.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="flex items-start gap-4 p-4 rounded-2xl bg-navy-900/70 border border-white/10">
+            <div class="w-9 h-9 rounded-xl bg-gold-500 text-navy-950 font-display font-extrabold flex items-center justify-center shrink-0">1</div>
+            <div>
+              <h4 class="font-display font-bold text-white text-sm">Pick Any Vacant Seat</h4>
+              <p class="text-xs text-slate-300 mt-1 leading-relaxed">Sit on any empty desk, including seats where the holder is absent or fees are pending.</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-4 p-4 rounded-2xl bg-navy-900/70 border border-white/10">
+            <div class="w-9 h-9 rounded-xl bg-gold-500 text-navy-950 font-display font-extrabold flex items-center justify-center shrink-0">2</div>
+            <div>
+              <h4 class="font-display font-bold text-white text-sm">If Reserved Holder Arrives</h4>
+              <p class="text-xs text-slate-300 mt-1 leading-relaxed">If the fixed seat owner comes in, they get priority for their reserved seat.</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-4 p-4 rounded-2xl bg-navy-900/70 border border-white/10">
+            <div class="w-9 h-9 rounded-xl bg-gold-500 text-navy-950 font-display font-extrabold flex items-center justify-center shrink-0">3</div>
+            <div>
+              <h4 class="font-display font-bold text-white text-sm">Adjust to Another Desk</h4>
+              <p class="text-xs text-slate-300 mt-1 leading-relaxed">You simply move to another vacant seat and continue your full-day study smoothly.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 6. PHOTO GALLERY (6 BLANK PLACEHOLDERS)                               -->
+  <!-- ===================================================================== -->
+  <section id="gallery" class="py-20 lg:py-28">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-amber-100 text-gold-600 text-xs font-bold uppercase tracking-widest">
+          Inside Our Space
+        </span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-navy-950 mt-3">
+          Photo Gallery
+        </h2>
+        <p class="text-slate-600 mt-2 text-sm sm:text-base">
+          Ready-to-fill photo frames &mdash; replace each placeholder with your actual library photos anytime.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Gallery Placeholder 1: Replace inner div with <img src="..." alt="..." class="w-full h-full object-cover rounded-xl"> -->
+        <div class="reveal bg-white rounded-2xl p-3 border border-slate-200 shadow-sm card-glow">
+          <div class="aspect-[16/10] rounded-xl bg-slate-100 border-2 border-dashed border-slate-300 flex flex-col items-center justify-center text-center p-4">
+            <svg class="w-9 h-9 text-slate-400 mb-2" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909M3.75 21h16.5A2.25 2.25 0 0022.5 18.75V5.25A2.25 2.25 0 0020.25 3H3.75A2.25 2.25 0 001.5 5.25v13.5A2.25 2.25 0 003.75 21z" />
+            </svg>
+            <span class="text-xs font-semibold text-slate-500">Photo Placeholder &mdash; Add Image Later</span>
+          </div>
+          <p class="font-display font-bold text-navy-950 text-sm mt-3 px-1">Main AC Study Hall</p>
+        </div>
+
+        <!-- Gallery Placeholder 2 -->
+        <div class="reveal delay-100 bg-white rounded-2xl p-3 border border-slate-200 shadow-sm card-glow">
+          <div class="aspect-[16/10] rounded-xl bg-slate-100 border-2 border-dashed border-slate-300 flex flex-col items-center justify-center text-center p-4">
+            <svg class="w-9 h-9 text-slate-400 mb-2" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909M3.75 21h16.5A2.25 2.25 0 0022.5 18.75V5.25A2.25 2.25 0 0020.25 3H3.75A2.25 2.25 0 001.5 5.25v13.5A2.25 2.25 0 003.75 21z" />
+            </svg>
+            <span class="text-xs font-semibold text-slate-500">Photo Placeholder &mdash; Add Image Later</span>
+          </div>
+          <p class="font-display font-bold text-navy-950 text-sm mt-3 px-1">Individual Study Desks</p>
+        </div>
+
+        <!-- Gallery Placeholder 3 -->
+        <div class="reveal delay-200 bg-white rounded-2xl p-3 border border-slate-200 shadow-sm card-glow">
+          <div class="aspect-[16/10] rounded-xl bg-slate-100 border-2 border-dashed border-slate-300 flex flex-col items-center justify-center text-center p-4">
+            <svg class="w-9 h-9 text-slate-400 mb-2" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909M3.75 21h16.5A2.25 2.25 0 0022.5 18.75V5.25A2.25 2.25 0 0020.25 3H3.75A2.25 2.25 0 001.5 5.25v13.5A2.25 2.25 0 003.75 21z" />
+            </svg>
+            <span class="text-xs font-semibold text-slate-500">Photo Placeholder &mdash; Add Image Later</span>
+          </div>
+          <p class="font-display font-bold text-navy-950 text-sm mt-3 px-1">Pin-Drop Silence Zone</p>
+        </div>
+
+        <!-- Gallery Placeholder 4 -->
+        <div class="reveal bg-white rounded-2xl p-3 border border-slate-200 shadow-sm card-glow">
+          <div class="aspect-[16/10] rounded-xl bg-slate-100 border-2 border-dashed border-slate-300 flex flex-col items-center justify-center text-center p-4">
+            <svg class="w-9 h-9 text-slate-400 mb-2" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909M3.75 21h16.5A2.25 2.25 0 0022.5 18.75V5.25A2.25 2.25 0 0020.25 3H3.75A2.25 2.25 0 001.5 5.25v13.5A2.25 2.25 0 003.75 21z" />
+            </svg>
+            <span class="text-xs font-semibold text-slate-500">Photo Placeholder &mdash; Add Image Later</span>
+          </div>
+          <p class="font-display font-bold text-navy-950 text-sm mt-3 px-1">Chilled RO Water Station</p>
+        </div>
+
+        <!-- Gallery Placeholder 5 -->
+        <div class="reveal delay-100 bg-white rounded-2xl p-3 border border-slate-200 shadow-sm card-glow">
+          <div class="aspect-[16/10] rounded-xl bg-slate-100 border-2 border-dashed border-slate-300 flex flex-col items-center justify-center text-center p-4">
+            <svg class="w-9 h-9 text-slate-400 mb-2" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909M3.75 21h16.5A2.25 2.25 0 0022.5 18.75V5.25A2.25 2.25 0 0020.25 3H3.75A2.25 2.25 0 001.5 5.25v13.5A2.25 2.25 0 003.75 21z" />
+            </svg>
+            <span class="text-xs font-semibold text-slate-500">Photo Placeholder &mdash; Add Image Later</span>
+          </div>
+          <p class="font-display font-bold text-navy-950 text-sm mt-3 px-1">Peaceful Interior View</p>
+        </div>
+
+        <!-- Gallery Placeholder 6 -->
+        <div class="reveal delay-200 bg-white rounded-2xl p-3 border border-slate-200 shadow-sm card-glow">
+          <div class="aspect-[16/10] rounded-xl bg-slate-100 border-2 border-dashed border-slate-300 flex flex-col items-center justify-center text-center p-4">
+            <svg class="w-9 h-9 text-slate-400 mb-2" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909M3.75 21h16.5A2.25 2.25 0 0022.5 18.75V5.25A2.25 2.25 0 0020.25 3H3.75A2.25 2.25 0 001.5 5.25v13.5A2.25 2.25 0 003.75 21z" />
+            </svg>
+            <span class="text-xs font-semibold text-slate-500">Photo Placeholder &mdash; Add Image Later</span>
+          </div>
+          <p class="font-display font-bold text-navy-950 text-sm mt-3 px-1">Entrance &amp; Parking</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 7. LIBRARY ETIQUETTE / DISCIPLINE (4 CARDS)                           -->
+  <!-- ===================================================================== -->
+  <section class="py-16 lg:py-20 bg-white border-y border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+        <span class="text-xs font-bold uppercase tracking-widest text-gold-600">Discipline &amp; Harmony</span>
+        <h2 class="font-display font-extrabold text-3xl text-navy-950 mt-2">
+          Library Etiquette
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="reveal p-6 rounded-2xl bg-[#F8FAFC] border border-slate-200/80 card-glow">
+          <div class="w-10 h-10 rounded-xl bg-amber-100 text-gold-600 font-display font-extrabold flex items-center justify-center mb-4">01</div>
+          <h3 class="font-display font-bold text-navy-950 text-base">Maintain Pin-Drop Silence</h3>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1.5">Keep conversations outside so every reader enjoys complete focus.</p>
+        </div>
+
+        <div class="reveal delay-100 p-6 rounded-2xl bg-[#F8FAFC] border border-slate-200/80 card-glow">
+          <div class="w-10 h-10 rounded-xl bg-amber-100 text-gold-600 font-display font-extrabold flex items-center justify-center mb-4">02</div>
+          <h3 class="font-display font-bold text-navy-950 text-base">Keep Phones on Silent</h3>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1.5">Switch mobile devices to silent mode and attend calls outside the hall.</p>
+        </div>
+
+        <div class="reveal delay-200 p-6 rounded-2xl bg-[#F8FAFC] border border-slate-200/80 card-glow">
+          <div class="w-10 h-10 rounded-xl bg-amber-100 text-gold-600 font-display font-extrabold flex items-center justify-center mb-4">03</div>
+          <h3 class="font-display font-bold text-navy-950 text-base">Respect Reserved Seats</h3>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1.5">Cooperate smoothly with the fixed &amp; flexible seat adjustment system.</p>
+        </div>
+
+        <div class="reveal delay-300 p-6 rounded-2xl bg-[#F8FAFC] border border-slate-200/80 card-glow">
+          <div class="w-10 h-10 rounded-xl bg-amber-100 text-gold-600 font-display font-extrabold flex items-center justify-center mb-4">04</div>
+          <h3 class="font-display font-bold text-navy-950 text-base">Keep Desk Clean</h3>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1.5">Leave your study desk neat, tidy, and organized after every session.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 8. INTERACTIVE FAQ ACCORDION                                          -->
+  <!-- ===================================================================== -->
+  <section id="faq" class="py-20 lg:py-24">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12 reveal">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-amber-100 text-gold-600 text-xs font-bold uppercase tracking-widest">
+          Common Questions
+        </span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-navy-950 mt-3">
+          Frequently Asked Questions
+        </h2>
+      </div>
+
+      <div class="space-y-3.5 reveal" id="faqList">
+        <!-- FAQ 1 -->
+        <div class="faq-item bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 p-5 sm:p-6 text-left font-display font-bold text-navy-950 text-sm sm:text-base hover:bg-slate-50 transition-colors">
+            <span>What are the library timings and do you have shifts?</span>
+            <svg class="faq-chevron w-5 h-5 text-gold-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+            </svg>
+          </button>
+          <div class="faq-content">
+            <div class="faq-inner px-5 sm:px-6 pb-5 text-sm text-slate-600 leading-relaxed">
+              We do not have any morning or evening shift restrictions. SHRI SAWARIYA SETH STUDY POINT operates strictly on a <strong>Full-Day</strong> basis so you can study peacefully for as long as you want during open hours.
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 2 -->
+        <div class="faq-item bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 p-5 sm:p-6 text-left font-display font-bold text-navy-950 text-sm sm:text-base hover:bg-slate-50 transition-colors">
+            <span>How does the Flexible (Adjusting) Seat system work?</span>
+            <svg class="faq-chevron w-5 h-5 text-gold-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+            </svg>
+          </button>
+          <div class="faq-content">
+            <div class="faq-inner px-5 sm:px-6 pb-5 text-sm text-slate-600 leading-relaxed">
+              With a Flexible Seat, you can sit on any vacant desk &mdash; including seats where the reserved holder is absent or has pending fees. If the original reserved seat holder arrives, you simply shift and adjust to another available vacant seat.
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 3 -->
+        <div class="faq-item bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 p-5 sm:p-6 text-left font-display font-bold text-navy-950 text-sm sm:text-base hover:bg-slate-50 transition-colors">
+            <span>What facilities are included inside the reading hall?</span>
+            <svg class="faq-chevron w-5 h-5 text-gold-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+            </svg>
+          </button>
+          <div class="faq-content">
+            <div class="faq-inner px-5 sm:px-6 pb-5 text-sm text-slate-600 leading-relaxed">
+              Every member enjoys a fully AC hall, pin-drop silence, chilled RO water cooler, high-speed free Wi-Fi, individual desk lamps &amp; power sockets, ergonomic chairs, 24&times;7 CCTV with power backup, personal lockers, clean washrooms, and safe two-wheeler parking.
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 4 -->
+        <div class="faq-item bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 p-5 sm:p-6 text-left font-display font-bold text-navy-950 text-sm sm:text-base hover:bg-slate-50 transition-colors">
+            <span>Can I visit the library before joining?</span>
+            <svg class="faq-chevron w-5 h-5 text-gold-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+            </svg>
+          </button>
+          <div class="faq-content">
+            <div class="faq-inner px-5 sm:px-6 pb-5 text-sm text-slate-600 leading-relaxed">
+              Yes! You are welcome to visit, check out the seating comfort and quiet atmosphere, and then decide. Simply fill out the inquiry form below and choose <strong>"Want to Visit First"</strong>.
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 5 -->
+        <div class="faq-item bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 p-5 sm:p-6 text-left font-display font-bold text-navy-950 text-sm sm:text-base hover:bg-slate-50 transition-colors">
+            <span>How can I easily find the library location?</span>
+            <svg class="faq-chevron w-5 h-5 text-gold-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+            </svg>
+          </button>
+          <div class="faq-content">
+            <div class="faq-inner px-5 sm:px-6 pb-5 text-sm text-slate-600 leading-relaxed">
+              Just click any <strong>"Open Location in Google Maps"</strong> button on this page to get instant turn-by-turn directions directly to our entrance.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 9. STUDENT TESTIMONIALS                                               -->
+  <!-- ===================================================================== -->
+  <section class="py-16 lg:py-24 bg-white border-y border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+        <span class="text-xs font-bold uppercase tracking-widest text-gold-600">Member Voices</span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-navy-950 mt-2">
+          Loved by Focused Readers
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="reveal bg-[#F8FAFC] rounded-2xl p-7 border border-slate-200/80 card-glow">
+          <div class="text-gold-500 text-sm mb-3">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="text-sm text-slate-700 leading-relaxed">
+            "The pin-drop silence and full-day access without any shift tension make it so easy to stay consistent every single day."
+          </p>
+          <div class="mt-5 pt-4 border-t border-slate-200">
+            <p class="font-display font-bold text-navy-950 text-sm">Aarav Sharma</p>
+            <p class="text-xs text-slate-500">Full-Day Member</p>
+          </div>
+        </div>
+
+        <div class="reveal delay-100 bg-[#F8FAFC] rounded-2xl p-7 border border-slate-200/80 card-glow">
+          <div class="text-gold-500 text-sm mb-3">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="text-sm text-slate-700 leading-relaxed">
+            "AC cooling is always comfortable, chairs are great for long sitting, and chilled RO water plus fast Wi-Fi are always available."
+          </p>
+          <div class="mt-5 pt-4 border-t border-slate-200">
+            <p class="font-display font-bold text-navy-950 text-sm">Priya Verma</p>
+            <p class="text-xs text-slate-500">Reserved Seat Member</p>
+          </div>
+        </div>
+
+        <div class="reveal delay-200 bg-[#F8FAFC] rounded-2xl p-7 border border-slate-200/80 card-glow">
+          <div class="text-gold-500 text-sm mb-3">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="text-sm text-slate-700 leading-relaxed">
+            "Very clean, peaceful, and well-managed reading hall. Having a personal locker and safe parking makes daily visits super smooth."
+          </p>
+          <div class="mt-5 pt-4 border-t border-slate-200">
+            <p class="font-display font-bold text-navy-950 text-sm">Rohit Patidar</p>
+            <p class="text-xs text-slate-500">Regular Member</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 10. CONTACT, LOCATION & APPS SCRIPT INQUIRY FORM                      -->
+  <!-- ===================================================================== -->
+  <section id="contact" class="py-20 lg:py-28">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-amber-100 text-gold-600 text-xs font-bold uppercase tracking-widest">
+          Get In Touch
+        </span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-navy-950 mt-3">
+          Visit Us or Book Your Seat
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+        <!-- Left Side: Interactive Location Card & Contact Info -->
+        <div class="lg:col-span-5 space-y-5 reveal">
+          <div class="bg-navy-950 text-white rounded-3xl p-7 shadow-xl border border-white/10">
+            <div class="flex items-center gap-3.5 mb-4">
+              <div class="w-12 h-12 rounded-2xl bg-gold-500/20 text-gold-400 flex items-center justify-center">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-display font-bold text-xl">Find Us Easily</h3>
+                <p class="text-xs text-slate-400">One-tap navigation to our library</p>
+              </div>
+            </div>
+
+            <p id="displayAddress" class="text-sm text-slate-300 leading-relaxed mb-6">
+              Your Complete Library Address, Landmark, City, State &ndash; PIN Code
+            </p>
+
+            <a href="#" target="_blank" rel="noopener noreferrer"
+               class="map-link-btn pulse-gold w-full inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-xl bg-gradient-to-r from-gold-500 to-gold-400 hover:from-gold-400 hover:to-amber-300 text-navy-950 font-extrabold text-sm sm:text-base shadow-lg transition-all">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+              </svg>
+              Open Location in Google Maps
+            </a>
+          </div>
+
+          <!-- Contact Details Card -->
+          <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
+            <div class="flex items-center gap-4">
+              <div class="w-11 h-11 rounded-xl bg-amber-50 text-gold-600 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
+                </svg>
+              </div>
+              <div>
+                <p class="text-xs font-bold text-slate-500 uppercase">Call Us</p>
+                <a id="displayPhone" href="tel:+91XXXXXXXXXX" class="font-display font-bold text-navy-950 hover:text-gold-600 transition-colors">
+                  +91 XXXXX XXXXX
+                </a>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-4 pt-3 border-t border-slate-100">
+              <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H8.25m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H12m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 01-2.555-.337A5.972 5.972 0 015.41 20.97a5.969 5.969 0 01-.474-.065 4.48 4.48 0 00.978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25z" />
+                </svg>
+              </div>
+              <div>
+                <p class="text-xs font-bold text-slate-500 uppercase">WhatsApp</p>
+                <a id="whatsappLink" href="#" target="_blank" rel="noopener noreferrer" class="font-display font-bold text-emerald-700 hover:underline text-sm">
+                  Message on WhatsApp &rarr;
+                </a>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-4 pt-3 border-t border-slate-100">
+              <div class="w-11 h-11 rounded-xl bg-amber-50 text-gold-600 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </div>
+              <div>
+                <p class="text-xs font-bold text-slate-500 uppercase">Full-Day Timings</p>
+                <p id="displayTimings" class="font-display font-bold text-navy-950 text-sm">Full-Day Open (Editable Timings)</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Side: Seat Inquiry / Visit Form (Google Apps Script Ready) -->
+        <div id="inquiry-form" class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-9 border border-slate-200 shadow-lg reveal delay-200">
+          <h3 class="font-display font-extrabold text-2xl text-navy-950">
+            Seat Inquiry &amp; Visit Booking
+          </h3>
+          <p class="text-sm text-slate-600 mt-1 mb-6">
+            Share your details below and we will get in touch with you shortly.
+          </p>
+
+          <form id="seatInquiryForm" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="fullName" class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Full Name *</label>
+                <input type="text" id="fullName" name="fullName" required placeholder="Enter your full name"
+                       class="w-full px-4 py-3.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-gold-500 focus:border-gold-500 transition-all" />
+              </div>
+
+              <div>
+                <label for="phone" class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Phone / WhatsApp Number *</label>
+                <input type="tel" id="phone" name="phone" required pattern="[0-9]{10}" placeholder="10-digit mobile number"
+                       class="w-full px-4 py-3.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-gold-500 focus:border-gold-500 transition-all" />
+              </div>
+            </div>
+
+            <div>
+              <label for="seatPreference" class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Seat Preference *</label>
+              <select id="seatPreference" name="seatPreference" required
+                      class="w-full px-4 py-3.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-gold-500 focus:border-gold-500">
+                <option value="Reserved Fixed Seat">Reserved Fixed Seat (Full-Day Dedicated)</option>
+                <option value="Flexible Adjusting Seat">Flexible Adjusting Seat (Full-Day Vacant Seat)</option>
+                <option value="Want to Visit First">Want to Visit First</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="message" class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Optional Message</label>
+              <textarea id="message" name="message" rows="3" placeholder="Any question or preferred time to visit..."
+                        class="w-full px-4 py-3.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-gold-500 focus:border-gold-500 transition-all"></textarea>
+            </div>
+
+            <button type="submit" id="submitBtn"
+                    class="w-full py-4 px-6 rounded-xl bg-navy-950 hover:bg-navy-800 text-white font-bold text-sm sm:text-base shadow-lg transition-all flex items-center justify-center gap-2.5">
+              <span>Submit Inquiry</span>
+              <svg class="w-4 h-4 text-gold-400" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5" />
+              </svg>
+            </button>
+
+            <!-- Inline Status Message Box (No alert()) -->
+            <div id="formStatus" class="hidden rounded-xl p-4 text-sm font-medium"></div>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 12. CLEAN FOOTER                                                      -->
+  <!-- ===================================================================== -->
+  <footer class="bg-navy-950 text-slate-300 pt-14 pb-8 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-8 border-b border-white/10">
+        <div>
+          <h3 class="font-display font-extrabold text-xl text-white">SHRI SAWARIYA SETH STUDY POINT</h3>
+          <p class="text-xs font-semibold text-gold-400 uppercase tracking-widest mt-0.5">Library &amp; Reading Hall</p>
+          <p class="text-xs text-slate-400 mt-2 max-w-md">
+            Full-day peaceful self-study environment designed for comfort, silence, and daily productivity.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-5 text-sm font-medium">
+          <a href="#facilities" class="hover:text-gold-400 transition-colors">Facilities</a>
+          <a href="#seat-system" class="hover:text-gold-400 transition-colors">Seat System</a>
+          <a href="#gallery" class="hover:text-gold-400 transition-colors">Gallery</a>
+          <a href="#faq" class="hover:text-gold-400 transition-colors">FAQ</a>
+          <a href="#" target="_blank" rel="noopener noreferrer"
+             class="map-link-btn inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gold-500 text-navy-950 font-bold text-xs hover:bg-gold-400 transition-colors">
+            Open Maps
+          </a>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+        <p>&copy; <span id="year"></span> SHRI SAWARIYA SETH STUDY POINT. All rights reserved.</p>
+        <p>Peaceful Full-Day Reading Hall</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- FLOATING QUICK ACTION DOCK (BOTTOM-RIGHT)                             -->
+  <!-- ===================================================================== -->
+  <div class="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-2.5">
+    <a href="#" target="_blank" rel="noopener noreferrer" title="Open Location in Google Maps"
+       class="map-link-btn inline-flex items-center gap-2 px-4 py-3 rounded-full bg-gradient-to-r from-gold-500 to-gold-400 text-navy-950 font-bold text-xs sm:text-sm shadow-xl shadow-amber-500/30 hover:scale-105 transition-transform">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+        <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+      </svg>
+      <span>Location</span>
+    </a>
+
+    <div class="flex items-center gap-2">
+      <a href="#inquiry-form"
+         class="px-4 py-2.5 rounded-full bg-navy-950 text-white border border-white/15 font-semibold text-xs shadow-lg hover:bg-navy-800 transition-colors">
+        Book Seat
+      </a>
+      <button id="backToTopBtn" type="button" aria-label="Back to Top"
+              class="hidden w-10 h-10 rounded-full bg-white text-navy-950 border border-slate-200 shadow-lg items-center justify-center hover:bg-slate-100 transition-colors">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT: CENTRALIZED CONFIG, ANIMATIONS, FAQ & APPS SCRIPT FORM    -->
+  <!-- ===================================================================== -->
+  <script>
+    // =====================================================================
+    // 11. CENTRALIZED LIBRARY_CONFIG — Update all details in one place
+    // =====================================================================
+    const LIBRARY_CONFIG = {
+      mapsUrl: "https://maps.google.com/?q=Shri+Sawariya+Seth+Study+Point", // <-- Paste exact Google Maps URL here
+      phone: "+91 XXXXX XXXXX",                                            // <-- Display phone number
+      phoneRaw: "+91XXXXXXXXXX",                                           // <-- Calling phone number
+      whatsapp: "91XXXXXXXXXX",                                            // <-- WhatsApp number (with country code, no +)
+      address: "Your Complete Library Address, Landmark, City, State – PIN Code",
+      timings: "Full-Day Open (e.g., 6:00 AM – 10:00 PM)",
+      fixedSeatFee: "₹ ___",                                               // <-- Update Fixed Seat monthly fee
+      flexibleSeatFee: "₹ ___"                                             // <-- Update Flexible Seat monthly fee
+    };
+
+    // Helper: Preselect seat preference when clicking seat cards
+    function preselectSeat(optionValue) {
+      const selectEl = document.getElementById("seatPreference");
+      if (selectEl) selectEl.value = optionValue;
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      // 1. Apply LIBRARY_CONFIG values across the page
+      document.getElementById("year").textContent = new Date().getFullYear();
+
+      document.querySelectorAll(".map-link-btn").forEach((el) => {
+        el.href = LIBRARY_CONFIG.mapsUrl;
+      });
+
+      const phoneEl = document.getElementById("displayPhone");
+      if (phoneEl) {
+        phoneEl.textContent = LIBRARY_CONFIG.phone;
+        phoneEl.href = "tel:" + LIBRARY_CONFIG.phoneRaw;
+      }
+
+      const waEl = document.getElementById("whatsappLink");
+      if (waEl) {
+        waEl.href = `https://wa.me/${LIBRARY_CONFIG.whatsapp}?text=Hello%2C%20I%20would%20like%20to%20inquire%20about%20a%20seat%20at%20Shri%20Sawariya%20Seth%20Study%20Point.`;
+      }
+
+      const addrEl = document.getElementById("displayAddress");
+      if (addrEl) addrEl.textContent = LIBRARY_CONFIG.address;
+
+      const timingsEl = document.getElementById("displayTimings");
+      if (timingsEl) timingsEl.textContent = LIBRARY_CONFIG.timings;
+
+      const fixedFeeEl = document.getElementById("fixedSeatFee");
+      if (fixedFeeEl) fixedFeeEl.textContent = LIBRARY_CONFIG.fixedSeatFee;
+
+      const flexFeeEl = document.getElementById("flexibleSeatFee");
+      if (flexFeeEl) flexFeeEl.textContent = LIBRARY_CONFIG.flexibleSeatFee;
+
+      // 2. Mobile Menu Toggle
+      const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+      const mobileMenu = document.getElementById("mobileMenu");
+      mobileMenuBtn.addEventListener("click", () => {
+        mobileMenu.classList.toggle("hidden");
+      });
+      document.querySelectorAll(".mobile-link").forEach((link) => {
+        link.addEventListener("click", () => mobileMenu.classList.add("hidden"));
+      });
+
+      // 3. Scroll Progress Bar & Back-to-Top Button
+      const progressBar = document.getElementById("scrollProgress");
+      const backToTopBtn = document.getElementById("backToTopBtn");
+
+      window.addEventListener("scroll", () => {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const scrollPercent = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+        progressBar.style.width = scrollPercent + "%";
+
+        if (scrollTop > 400) {
+          backToTopBtn.classList.remove("hidden");
+          backToTopBtn.classList.add("inline-flex");
+        } else {
+          backToTopBtn.classList.add("hidden");
+          backToTopBtn.classList.remove("inline-flex");
+        }
+      });
+
+      backToTopBtn.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      // 4. IntersectionObserver Scroll Reveal Animations
+      const revealEls = document.querySelectorAll(".reveal");
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+      revealEls.forEach((el) => observer.observe(el));
+
+      // 5. Interactive FAQ Accordion
+      document.querySelectorAll(".faq-trigger").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const item = btn.closest(".faq-item");
+          const isOpen = item.classList.contains("open");
+          document.querySelectorAll(".faq-item").forEach((el) => el.classList.remove("open"));
+          if (!isOpen) item.classList.add("open");
+        });
+      });
+
+      // 6. Seat Inquiry Form Handler (Google Apps Script Ready)
+      const form = document.getElementById("seatInquiryForm");
+      const submitBtn = document.getElementById("submitBtn");
+      const formStatus = document.getElementById("formStatus");
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        const payload = {
+          fullName: document.getElementById("fullName").value.trim(),
+          phone: document.getElementById("phone").value.trim(),
+          seatPreference: document.getElementById("seatPreference").value,
+          message: document.getElementById("message").value.trim(),
+          submittedAt: new Date().toLocaleString()
+        };
+
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<span>Submitting...</span>';
+        formStatus.classList.add("hidden");
+
+        const resetBtn = () => {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = '<span>Submit Inquiry</span><svg class="w-4 h-4 text-gold-400" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5" /></svg>';
+        };
+
+        const showStatus = (isSuccess, text) => {
+          formStatus.className = isSuccess
+            ? "rounded-xl p-4 text-sm font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200"
+            : "rounded-xl p-4 text-sm font-semibold bg-red-50 text-red-800 border border-red-200";
+          formStatus.textContent = text;
+          formStatus.classList.remove("hidden");
+          if (isSuccess) form.reset();
+          resetBtn();
+        };
+
+        // Google Apps Script Integration
+        if (typeof google !== "undefined" && google.script && google.script.run) {
+          google.script.run
+            .withSuccessHandler(() => showStatus(true, "Thank you! Your inquiry has been saved. We will contact you soon."))
+            .withFailureHandler(() => showStatus(false, "Unable to submit right now. Please try again or call us directly."))
+            .submitInquiry(payload);
+        } else {
+          // Graceful Preview Mode
+          setTimeout(() => {
+            showStatus(true, `Thank you, ${payload.fullName}! Your inquiry for "${payload.seatPreference}" has been received (Preview Mode).`);
+          }, 600);
+        }
+      });
+    });
+  </script>
+</body>
+</html>
